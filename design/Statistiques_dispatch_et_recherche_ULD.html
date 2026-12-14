@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques dispatch et recherche ULD — AeroULD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="876f0afac4f19eb2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Top Application Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../uld-fleet-dashboard/SuiviFlotteULD.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">luggage</span>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AeroULD</span>
+          </a>
+
+          <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../uld-fleet-dashboard/SuiviFlotteULD.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Flotte ULD</span>
+            </a>
+            <a href="../uld-movement/EnregistrementMouvementULD.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mouvements</span>
+            </a>
+            <a href="#" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Stats &amp; Recherche</span>
+            </a>
+            <a href="../uld-audit/JournalAuditInspections.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Journal d&#39;audit</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Superviseur · CDG</span>
+          </div>
+
+          <a href="../uld-fleet-dashboard/SuiviFlotteULD.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajouter un ULD</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Statistiques du dispatch &amp; recherche ULD
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+            Analyse des flux entrants et sortants par escale, détection des déséquilibres et recherche multicritère par numéro ULD ou trajet.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select id="periodSelect" aria-label="Période d&#39;analyse" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface">
+            <option value="7">7 derniers jours</option>
+            <option value="30" selected>30 derniers jours</option>
+            <option value="90">90 derniers jours</option>
+          </select>
+
+          <button id="exportStatsBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Stats par station (Excel)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="statsFeedbackBanner" hidden role="status" class="rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md bg-success-container text-on-success-container">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="statsFeedbackMsg" data-design-text-token="body-md" class="font-body text-body-md"></span>
+        </div>
+        <button id="closeStatsFeedbackBtn" type="button" aria-label="Fermer la notification" class="p-gutter-xs rounded hover:opacity-80">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- KPI Strip -->
+      <section aria-label="Indicateurs de dispatch" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <div class="h-full bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Flux ULD traités (période)</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="kpiFluxTotal" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">342</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">176 départs · 166 arrivées</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-low text-light-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sync_alt</span>
+          </span>
+        </div>
+
+        <div class="h-full bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dwell time moyen réseau</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="kpiDwellAvg" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">38 h</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Seuil alerte : 48 h</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-low text-light-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">schedule</span>
+          </span>
+        </div>
+
+        <div class="h-full bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stations en déséquilibre</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="kpiImbalance" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">2</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Excédent d&#39;arrivées (CDG, JFK)</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-warning-container text-on-warning-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">balance</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Section 1: Dispatch Stats Charts & Station Table -->
+      <section aria-label="Statistiques du dispatch par station" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Histogram: Departures vs Arrivals -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Flux entrants / sortants par station</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Comparatif des départs et arrivées sur la période.</p>
+            </div>
+          </div>
+
+          <div id="stationBarsContainer" class="flex flex-col gap-gutter-md"></div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Départs</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-sm bg-light-secondary-container inline-block"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Arrivées</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">AKE 64 % · PMC 26 % · AKH 10 %</span>
+          </div>
+        </div>
+
+        <!-- Station Breakdown Table -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Détail par station</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">6 escales actives</span>
+          </div>
+
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Station</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Départs</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Arrivées</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Solde</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Dwell</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">AKE</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">PMC</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">PAG</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Équilibre</span></th>
+                </tr>
+              </thead>
+              <tbody id="stationStatsBody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Multi-Criteria Search by ULD Number & Station -->
+      <section aria-label="Recherche par numéro d&#39;ULD et par station" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden flex flex-col">
+        <div class="p-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recherche par numéro d&#39;ULD et par station</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Recherche exacte ou partielle (ex. « AKE »), filtrée par escale de départ, escale d&#39;arrivée, type et statut.
+              </p>
+            </div>
+
+            <button id="exportSearchBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Exporter le résultat (Excel)</span>
+            </button>
+          </div>
+
+          <!-- Search Filter Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-sm items-center">
+            <label class="relative flex items-center lg:col-span-2">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="searchUldInput" list="uldAutocomplete" type="search" placeholder="N° ULD partiel ou exact (ex. AKE, 12345)..." aria-label="Rechercher par numéro d&#39;ULD" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <datalist id="uldAutocomplete">
+                <option value="AKE12345AF"></option>
+                <option value="AKE90411AF"></option>
+                <option value="AKE77320AF"></option>
+                <option value="PMC88412AF"></option>
+                <option value="AKH40219LH"></option>
+                <option value="RKN71024AF"></option>
+              </datalist>
+            </label>
+
+            <select id="searchDepStation" aria-label="Station de départ" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <option value>Départ : Toutes</option>
+              <option value="CDG">Départ : CDG</option>
+              <option value="JFK">Départ : JFK</option>
+              <option value="ORY">Départ : ORY</option>
+              <option value="DXB">Départ : DXB</option>
+              <option value="FRA">Départ : FRA</option>
+            </select>
+
+            <select id="searchArrStation" aria-label="Station d&#39;arrivée" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <option value>Arrivée : Toutes</option>
+              <option value="CDG">Arrivée : CDG</option>
+              <option value="JFK">Arrivée : JFK</option>
+              <option value="ORY">Arrivée : ORY</option>
+              <option value="DXB">Arrivée : DXB</option>
+              <option value="LYS">Arrivée : LYS</option>
+            </select>
+
+            <select id="searchType" aria-label="Type d&#39;ULD" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <option value>Type : Tous</option>
+              <option value="AKE">AKE (LD3)</option>
+              <option value="PMC">PMC</option>
+              <option value="AKH">AKH</option>
+              <option value="RKN">RKN</option>
+            </select>
+
+            <select id="searchStatus" aria-label="Statut" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface">
+              <option value>Statut : Tous</option>
+              <option value="En service">En service</option>
+              <option value="En réparation">En réparation</option>
+              <option value="En stock">En stock</option>
+              <option value="Perdu">Perdu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">N° ULD &amp; Série</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Dernier vol</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Trajet (Dép. → Arr.)</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">STD / STA</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Position actuelle</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Garde</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Dwell</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Statut</span></th>
+              </tr>
+            </thead>
+            <tbody id="searchResultsBody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const stationStatsByPeriod = {
+      7: [
+        { station: 'CDG', dep: 38, arr: 46, dwell: 34, ake: 54, pmc: 22, pag: 8 },
+        { station: 'JFK', dep: 24, arr: 30, dwell: 42, ake: 36, pmc: 14, pag: 4 },
+        { station: 'ORY', dep: 20, arr: 18, dwell: 29, ake: 22, pmc: 12, pag: 4 },
+        { station: 'DXB', dep: 18, arr: 16, dwell: 51, ake: 24, pmc: 8, pag: 2 },
+        { station: 'LYS', dep: 12, arr: 11, dwell: 26, ake: 15, pmc: 6, pag: 2 },
+        { station: 'FRA', dep: 14, arr: 12, dwell: 58, ake: 18, pmc: 6, pag: 2 }
+      ],
+      30: [
+        { station: 'CDG', dep: 62, arr: 76, dwell: 36, ake: 88, pmc: 38, pag: 12 },
+        { station: 'JFK', dep: 34, arr: 42, dwell: 44, ake: 49, pmc: 20, pag: 7 },
+        { station: 'ORY', dep: 28, arr: 24, dwell: 31, ake: 32, pmc: 16, pag: 4 },
+        { station: 'DXB', dep: 22, arr: 20, dwell: 52, ake: 28, pmc: 11, pag: 3 },
+        { station: 'LYS', dep: 16, arr: 14, dwell: 28, ake: 19, pmc: 9, pag: 2 },
+        { station: 'FRA', dep: 14, arr: 10, dwell: 61, ake: 16, pmc: 6, pag: 2 }
+      ],
+      90: [
+        { station: 'CDG', dep: 184, arr: 218, dwell: 35, ake: 262, pmc: 110, pag: 30 },
+        { station: 'JFK', dep: 98, arr: 118, dwell: 43, ake: 142, pmc: 56, pag: 18 },
+        { station: 'ORY', dep: 82, arr: 76, dwell: 30, ake: 96, pmc: 48, pag: 14 },
+        { station: 'DXB', dep: 64, arr: 58, dwell: 49, ake: 82, pmc: 32, pag: 8 },
+        { station: 'LYS', dep: 48, arr: 44, dwell: 27, ake: 58, pmc: 26, pag: 8 },
+        { station: 'FRA', dep: 40, arr: 34, dwell: 56, ake: 48, pmc: 20, pag: 6 }
+      ]
+    };
+
+    const dispatchUnits = [
+      { id: 'AKE12345AF', serial: '12345', type: 'AKE', flight: 'AF011', dep: 'JFK', arr: 'CDG', std: '19:20', sta: '07:45', pos: 'CDG · Hangar Fret 4', custody: 'Compagnie', dwell: 14, status: 'En service' },
+      { id: 'AKE90411AF', serial: '90411', type: 'AKE', flight: 'AF622', dep: 'CDG', arr: 'DXB', std: '13:15', sta: '22:40', pos: 'DXB · Terminal Cargo', custody: 'Autre transporteur', dwell: 54, status: 'En service' },
+      { id: 'PMC88412AF', serial: '88412', type: 'PMC', flight: 'AF712', dep: 'CDG', arr: 'ORY', std: '16:00', sta: '17:10', pos: 'ORY · Poste B12', custody: 'GHA', dwell: 84, status: 'En service' },
+      { id: 'AKH40219LH', serial: '40219', type: 'AKH', flight: 'LH104', dep: 'FRA', arr: 'CDG', std: '06:50', sta: '08:15', pos: 'CDG · Atelier ULD Sud', custody: 'GHA', dwell: 96, status: 'En réparation' },
+      { id: 'RKN71024AF', serial: '71024', type: 'RKN', flight: 'AF084', dep: 'CDG', arr: 'JFK', std: '10:30', sta: '13:15', pos: 'AF084 · Pos. 21L', custody: 'Compagnie', dwell: 6, status: 'En service' },
+      { id: 'AKE77320AF', serial: '77320', type: 'AKE', flight: 'AF148', dep: 'CDG', arr: 'FRA', std: '07:00', sta: '08:25', pos: 'FRA · Non localisé', custody: 'Autre transporteur', dwell: 168, status: 'Perdu' },
+      { id: 'PAG33091AF', serial: '33091', type: 'PMC', flight: 'AF402', dep: 'ORY', arr: 'LYS', std: '21:10', sta: '22:15', pos: 'LYS · Zone GHA', custody: 'GHA', dwell: 31, status: 'En stock' }
+    ];
+
+    function renderStationStats() {
+      const period = document.getElementById('periodSelect').value;
+      const rows = stationStatsByPeriod[period];
+      const maxVal = Math.max(...rows.map(r => Math.max(r.dep, r.arr)));
+
+      const totalDep = rows.reduce((s, r) => s + r.dep, 0);
+      const totalArr = rows.reduce((s, r) => s + r.arr, 0);
+      const avgDwell = Math.round(rows.reduce((s, r) => s + r.dwell, 0) / rows.length);
+      const imbalanced = rows.filter(r => (r.arr - r.dep) >= 5).length;
+
+      document.getElementById('kpiFluxTotal').textContent = totalDep + totalArr;
+      document.getElementById('kpiDwellAvg').textContent = `${avgDwell} h`;
+      document.getElementById('kpiImbalance').textContent = imbalanced;
+
+      document.getElementById('stationBarsContainer').innerHTML = rows.map(r => {
+        const depW = Math.round((r.dep / maxVal) * 100);
+        const arrW = Math.round((r.arr / maxVal) * 100);
+        return `<div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">${r.station}</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${r.dep} dép. / ${r.arr} arr.</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-2 rounded-full bg-light-primary" style="width: ${depW}%"></div>
+            </div>
+            <div class="h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-2 rounded-full bg-light-secondary-container" style="width: ${arrW}%"></div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('stationStatsBody').innerHTML = rows.map(r => {
+        const net = r.arr - r.dep;
+        const isImbalanced = net >= 5;
+        const dwellAlert = r.dwell > 48;
+        return `<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-gutter-xs rounded bg-light-surface-container text-light-on-surface">${r.station}</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${r.dep}</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${r.arr}</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums ${net > 0 ? 'text-warning' : 'text-success'}">${net > 0 ? '+' + net : net}</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums ${dwellAlert ? 'text-warning' : 'text-light-on-surface'}">${r.dwell} h</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${r.ake}</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${r.pmc}</span></td>
+          <td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${r.pag}</span></td>
+          <td class="px-gutter-sm py-gutter-sm">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${isImbalanced ? 'bg-warning-container text-on-warning-container' : 'bg-success-container text-on-success-container'}">
+              ${isImbalanced ? 'Déséquilibre' : 'Équilibré'}
+            </span>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderSearchResults() {
+      const q = document.getElementById('searchUldInput').value.trim().toLowerCase();
+      const dep = document.getElementById('searchDepStation').value;
+      const arr = document.getElementById('searchArrStation').value;
+      const type = document.getElementById('searchType').value;
+      const status = document.getElementById('searchStatus').value;
+
+      const filtered = dispatchUnits.filter(u => {
+        if (q && !u.id.toLowerCase().includes(q) && !u.serial.includes(q)) return false;
+        if (dep && u.dep !== dep) return false;
+        if (arr && u.arr !== arr) return false;
+        if (type && u.type !== type) return false;
+        if (status && u.status !== status) return false;
+        return true;
+      });
+
+      document.getElementById('searchResultsBody').innerHTML = filtered.map(u => {
+        const statusCls = u.status === 'En service'
+          ? 'bg-success-container text-on-success-container'
+          : (u.status === 'Perdu' ? 'bg-light-error-container text-light-on-error-container' : 'bg-warning-container text-on-warning-container');
+        return `<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <td class="px-gutter-md py-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">${u.id}</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">· ${u.serial}</span>
+            </div>
+          </td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">${u.flight}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">${u.dep} → ${u.arr}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${u.std} / ${u.sta}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">${u.pos}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">${u.custody}</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums ${u.dwell > 48 ? 'text-warning' : 'text-light-on-surface'}">${u.dwell} h</span></td>
+          <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${statusCls}">${u.status}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function showStatsFeedback(msg) {
+      document.getElementById('statsFeedbackMsg').textContent = msg;
+      document.getElementById('statsFeedbackBanner').hidden = false;
+    }
+
+    document.getElementById('periodSelect').addEventListener('change', renderStationStats);
+    ['searchUldInput', 'searchDepStation', 'searchArrStation', 'searchType', 'searchStatus'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderSearchResults);
+      document.getElementById(id).addEventListener('change', renderSearchResults);
+    });
+
+    document.getElementById('exportStatsBtn').addEventListener('click', () => {
+      const period = document.getElementById('periodSelect').value;
+      showStatsFeedback(`Feuille "Stats par station" (${period} j) prête pour l'export Excel (.xlsx) et copiée dans le presse-papiers.`);
+    });
+
+    document.getElementById('exportSearchBtn').addEventListener('click', () => {
+      showStatsFeedback(`Résultats de recherche ULD prêts pour l'export Excel (.xlsx) et copiés dans le presse-papiers.`);
+    });
+
+    document.getElementById('closeStatsFeedbackBtn').addEventListener('click', () => {
+      document.getElementById('statsFeedbackBanner').hidden = true;
+    });
+
+    renderStationStats();
+    renderSearchResults();
+  </script>
+
+
+</body></html>
